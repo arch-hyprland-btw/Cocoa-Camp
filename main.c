@@ -16,6 +16,8 @@ int main(void)
 
     InitWindow(screenWidth, screenHeight, "Cocoa Camp");
 
+    Texture2D playerTexture = LoadTexture("assets/sprites/player.png");
+
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
@@ -27,13 +29,29 @@ int main(void)
         // TODO: Update your variables here
         //----------------------------------------------------------------------------------
 
+        // Movement
+        //----------------------------------------------------------------------------------
+
+        if (IsKeyDown(KEY_W)){
+            playerY -= 1;
+        }
+     if (IsKeyDown(KEY_A)){
+            playerX -= 1;
+        }
+        if (IsKeyDown(KEY_S)){
+            playerY += 1;
+        }
+        if (IsKeyDown(KEY_D)){
+            playerX += 1;
+        }
+
         // Draw
         //----------------------------------------------------------------------------------
         BeginDrawing();
 
             ClearBackground(WINTERBLUE);
 
-            DrawRectangle(playerX, playerY, 100, 100, WHITE);
+            DrawTexture(playerTexture, playerX, playerY, WHITE);
 
 
         EndDrawing();
